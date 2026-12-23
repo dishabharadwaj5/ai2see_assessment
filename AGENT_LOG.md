@@ -15,3 +15,12 @@ of the cropped frame showed it was only partly cut off. It then tested tiles aga
 
 **Decision:** Corrected the claim before changing code. Tiles did not fix Q12, so the result is
 reported as negative and ViT-B/16 without tiles became the default.
+
+## Stage 3
+**Instruction:** Add rejection for queries with no evidence; select it on separate calibration data.
+
+**Check run:** Ran the frozen z-score rule once on Q01-Q20: 8/20 against 12/20 without rejection.
+A unit test also showed that identical scores do not give a spread of exactly zero in floating point.
+
+**Decision:** Did not ship the z-score rule. Kept a lenient raw-cosine cut and reported that it
+rejects none of the four official absent queries.

@@ -16,7 +16,7 @@ their SHA-256. Set `WEIGHTS_DIR` to use another folder. Put videos in `videos/` 
 - OpenCLIP **ViT-B-16**, LAION-400M (`e32`), default center-crop preprocessing.
 - Each frame's score is the cosine similarity with the query (a ranking value, not a probability).
 - `--tiles` (off by default) also encodes overlapping tiles and uses the best view per frame.
-- `status` is always `FOUND`.
+- Stage 3: `NOT_FOUND` if the best cosine is below 0.0866 (`rejection.py`, `--threshold`).
 
 ## Results on V1-V4, 13 queries
 Hand-made time windows (`tools/eval_labels.json`, used only for evaluation).
@@ -52,6 +52,23 @@ was a second change, tried after tiles. It gives Q12 rank 10, so Q12 is **still 
 - The default still cannot see the frame edges. `tests/test_views.py` demonstrates this, and that
   `--tiles` covers them. Tiles stay off because they scored lower here.
 - The model was chosen using the same 13 queries it is measured on, so expect worse on unseen data.
+
+## Stage 3: negative queries
+The stage 2 results above are unchanged. On all 20 queries:
+
+| Rule | Correct evidence (16 present) | Absent rejected (4) | Total |
+|---|---|---|---|
+| Stage 2, no rejection | 12 | 0 | 12/20 |
+| Z-score rule (tried) | 7 | 1 | 8/20 |
+| **Raw cosine 0.0866 (kept)** | 12 | 0 | **12/20** |
+
+**This rejection rule almost never fires.** It rejects no official absent query, and even the
+unrelated "quarterly tax spreadsheet formulas" scores 0.102 and is returned as `FOUND`.
+The stronger rule lost more real matches than the false ones it caught. Details, calibration set and
+caveats: `results/stage3/notes.md`.
+
+    python tools/calibrate.py --index index
+    python tools/compare_rejection.py results/stage3/baseline_answers.json answers.json
 
 ## Credit
 See `CREDIT.txt`. Libraries: OpenCLIP, PyTorch, PyAV. Code was written with an AI assistant (Claude).

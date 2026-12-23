@@ -9,6 +9,7 @@ from pathlib import Path
 
 import numpy as np
 
+from rejection import THRESHOLD, answer
 from retrieval import MODELS, Clip, frame_views, sample_frames
 
 VIDEO_EXTS = {".mp4", ".mov", ".mkv", ".avi", ".webm"}
@@ -77,13 +78,8 @@ def search(args):
         scores = (emb @ clip.texts([q["text"]])[0]).max(axis=1)  # best view per frame
         best = int(np.argmax(scores))
         latencies.append(time.perf_counter() - t0)
-        answers.append({
-            "id": q["id"],
-            "status": "FOUND",  # Stage 1 baseline has no rejection rule
-            "video_id": str(data["video_id"][best]),
-            "time_s": float(data["time_s"][best]),
-            "score": round(float(scores[best]), 4),  # cosine similarity, not a probability
-        })
+        answers.append(answer(q["id"], str(data["video_id"][best]), float(data["time_s"][best]),
+                              float(scores[best]), args.threshold))
     Path(args.out).write_text(json.dumps(answers, indent=2))
     if latencies:
         print(f"{len(latencies)} queries, warm latency median "
@@ -106,6 +102,8 @@ def main():
     s.add_argument("--index", required=True)
     s.add_argument("--queries", required=True)
     s.add_argument("--out", required=True)
+    s.add_argument("--threshold", type=float, default=THRESHOLD,
+                   help="NOT_FOUND below this cosine similarity; -1 disables rejection")
     s.set_defaults(func=search)
     args = parser.parse_args()
     args.func(args)

@@ -9,3 +9,8 @@
 - Added edge-coverage test, evaluation and comparison scripts, baseline and after results.
 - Replaced `tools/experiment.py` with `tools/evaluate.py` (its Stage 1 output stays in `results/`).
 - Added `CREDIT.txt`.
+
+## Stage 3
+- `search` can return `NOT_FOUND` (raw cosine threshold, `--threshold`).
+- Added calibration set, comparison scripts, rejected z-score experiment and tests.
+- Labels for Q14-Q20; `null` marks an absent query.

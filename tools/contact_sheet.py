@@ -17,6 +17,10 @@ sheet = Image.new("RGB", (W * 2, (H + C) * ((len(answers) + 1) // 2)), "white")
 draw, font = ImageDraw.Draw(sheet), ImageFont.load_default(size=18)
 for n, r in enumerate(answers):
     x, y = (n % 2) * W, (n // 2) * (H + C)
+    if r["status"] == "NOT_FOUND":
+        draw.text((x + 8, y + 4), f"{r['id']}  NOT_FOUND", fill="red", font=font)
+        draw.multiline_text((x + 8, y + 26), textwrap.fill(text[r["id"]], 68), fill="black", font=font)
+        continue
     video = next(v for v in Path(a.videos).iterdir() if v.stem == r["video_id"])
     sheet.paste(frame_at(video, r["time_s"]).resize((W, H)), (x, y + C))
     head = f"{r['id']}  {r['video_id']} @ {r['time_s']:.2f}s  cosine={r['score']:.3f}"

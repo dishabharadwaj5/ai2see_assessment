@@ -25,7 +25,10 @@ for n, q in enumerate(queries):
     g = labels[q["id"]]
     for side, run in enumerate(runs):
         r, x = run[q["id"]], side * (W + 10)
-        ok = r["video_id"] == g["video_id"] and any(s <= r["time_s"] <= e for s, e in g["windows"])
+        if r["status"] == "NOT_FOUND":
+            draw.text((x + 8, y + 26), f"{('before', 'after')[side]}: NOT_FOUND", fill="black", font=font)
+            continue
+        ok = g is not None and r["video_id"] == g["video_id"] and any(s <= r["time_s"] <= e for s, e in g["windows"])
         video = next(v for v in Path(a.videos).iterdir() if v.stem == r["video_id"])
         sheet.paste(frame_at(video, r["time_s"]).resize((W, H)), (x, y + C))
         draw.text((x + 8, y + 26), f"{('before', 'after')[side]}: {r['video_id']} @ {r['time_s']:.0f}s  "

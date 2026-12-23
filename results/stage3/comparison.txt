@@ -1,0 +1,25 @@
+id   truth    before  after
+Q01  present  ok      ok (FOUND)
+Q02  present  ok      ok (FOUND)
+Q03  present  ok      ok (FOUND)
+Q04  present  ok      ok (FOUND)
+Q05  present  ok      ok (FOUND)
+Q06  present  ok      ok (FOUND)
+Q07  present  ok      ok (FOUND)
+Q08  present  ok      ok (FOUND)
+Q09  present  ok      ok (FOUND)
+Q10  present  ok      ok (FOUND)
+Q11  present  MISS    MISS (FOUND)
+Q12  present  MISS    MISS (FOUND)
+Q13  present  MISS    MISS (FOUND)
+Q14  absent   MISS    MISS (FOUND)
+Q15  present  ok      ok (FOUND)
+Q16  absent   MISS    MISS (FOUND)
+Q17  present  ok      ok (FOUND)
+Q18  absent   MISS    MISS (FOUND)
+Q19  present  MISS    MISS (FOUND)
+Q20  absent   MISS    MISS (FOUND)
+before: correct evidence 12/16, absent rejected 0/4, total 12/20
+after: correct evidence 12/16, absent rejected 0/4, total 12/20
+genuine matches lost: []
+present but rejected: []

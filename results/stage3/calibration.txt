@@ -1,0 +1,17 @@
+b16_raw          threshold=+0.2955  leave-one-out: kept 3/20 present, rejected 17/18 absent
+b16_vs_bg        threshold=-0.0024  leave-one-out: kept 6/20 present, rejected 14/18 absent
+b16_zscore       threshold=+1.6007  leave-one-out: kept 13/20 present, rejected 6/18 absent
+b16_minus_mean   threshold=+0.1557  leave-one-out: kept 1/20 present, rejected 10/18 absent
+b32_raw          threshold=+0.1037  leave-one-out: kept 20/20 present, rejected 2/18 absent
+b32_vs_bg        threshold=-0.1778  leave-one-out: kept 17/20 present, rejected 1/18 absent
+b32_zscore       threshold=+1.7955  leave-one-out: kept 15/20 present, rejected 8/18 absent
+b32_minus_mean   threshold=+0.1347  leave-one-out: kept 7/20 present, rejected 14/18 absent
+both_raw         threshold=+0.2530  leave-one-out: kept 9/20 present, rejected 11/18 absent
+both_vs_bg       threshold=-0.1635  leave-one-out: kept 20/20 present, rejected 1/18 absent
+logreg b16_raw+b32_raw+b16_zscore+b32_zscore p>=0.4: leave-one-out: kept 14/20 present, rejected 1/18 absent
+logreg b16_raw+b32_raw+b16_zscore+b32_zscore p>=0.5: leave-one-out: kept 10/20 present, rejected 8/18 absent
+logreg b16_raw+b32_zscore p>=0.4: leave-one-out: kept 18/20 present, rejected 0/18 absent
+logreg b16_raw+b32_zscore p>=0.5: leave-one-out: kept 8/20 present, rejected 7/18 absent
+logreg b16_vs_bg+b32_zscore p>=0.4: leave-one-out: kept 18/20 present, rejected 0/18 absent
+logreg b16_vs_bg+b32_zscore p>=0.5: leave-one-out: kept 9/20 present, rejected 7/18 absent
+threshold 1.7955; leave-one-out: kept 15/20 present, rejected 8/18 absent

@@ -29,7 +29,7 @@ def rank(text, g):
             return r
 
 
-ranks = {q["id"]: rank(q["text"], labels[q["id"]]) for q in queries}
+ranks = {q["id"]: rank(q["text"], labels[q["id"]]) for q in queries if labels[q["id"]]}  # absent queries have no rank
 print(f"top1 {sum(r == 1 for r in ranks.values())}/{len(ranks)}  ranks {ranks}")
 para = json.loads((Path(__file__).parent / "paraphrases.json").read_text())
 hits = [rank(t, labels[q]) == 1 for q, texts in para.items() for t in texts]
