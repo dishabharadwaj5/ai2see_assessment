@@ -55,6 +55,3 @@ The planned fix is to split out the temporal condition and filter by time.
 Center crop discards about 22% of a 16:9 frame on each side, so objects only near the left or right
 edge are invisible to this index. To test next: add overlapping tiles and measure on edge and small objects.
 
-## Data credit
-MEVA (Kitware Inc. and IARPA), CC BY 4.0, https://mevadata.org/. Excerpts prepared by AI2SEE.
-Libraries: OpenCLIP, PyTorch, PyAV. Code was written with an AI assistant (Claude).
