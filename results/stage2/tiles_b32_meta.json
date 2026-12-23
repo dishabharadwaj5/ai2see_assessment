@@ -1,0 +1,16 @@
+{
+  "model": "ViT-B-32-quickgelu",
+  "weights": "vit_b_32-quickgelu-laion400m_e32-46683a32.pt",
+  "weights_sha256": "46683a32721d5c68911153698992361285d20ca690bb4f317c11e45c03d798fa",
+  "resize": "crop",
+  "sample_fps": 1.0,
+  "views_per_frame": 9,
+  "device": "cpu",
+  "processor": "x86_64",
+  "videos": 4,
+  "frames": 240,
+  "model_load_s": 4.04,
+  "indexing_s": 323.17,
+  "index_bytes": 4428272,
+  "note": "indexed in two halves and concatenated (sandbox time limit)"
+}

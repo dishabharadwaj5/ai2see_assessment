@@ -1,0 +1,10 @@
+ViT-B-32-quickgelu   crop   top1=4/5 encode=11.1s | Q01 V1@21s ok | Q02 V2@19s ok | Q03 V2@34s ok | Q04 V1@48s ok | Q05 V2@19s MISS(rank 8)
+ViT-B-32-quickgelu   squash top1=4/5 encode=12.8s | Q01 V1@8s ok | Q02 V2@17s ok | Q03 V2@32s ok | Q04 V1@14s ok | Q05 V2@35s MISS(rank 9)
+ViT-B-16             crop   top1=5/5 encode=38.9s | Q01 V1@44s ok | Q02 V2@18s ok | Q03 V2@34s ok | Q04 V1@51s ok | Q05 V2@51s ok
+ViT-B-16             squash top1=3/5 encode=36.8s | Q01 V1@40s ok | Q02 V2@18s ok | Q03 V2@31s ok | Q04 V2@34s MISS(rank 43) | Q05 V2@31s MISS(rank 5)
+
+paraphrase stress test (top-1 / mean precision@5)
+ViT-B-32-quickgelu   crop   top1=15/15 p@5=0.93 per-query={'Q01': 3, 'Q02': 3, 'Q03': 3, 'Q04': 3, 'Q05': 3}
+ViT-B-32-quickgelu   squash top1=12/15 p@5=0.88 per-query={'Q01': 3, 'Q02': 2, 'Q03': 3, 'Q04': 3, 'Q05': 1}
+ViT-B-16             crop   top1=13/15 p@5=0.89 per-query={'Q01': 3, 'Q02': 2, 'Q03': 3, 'Q04': 3, 'Q05': 2}
+ViT-B-16             squash top1=10/15 p@5=0.73 per-query={'Q01': 3, 'Q02': 3, 'Q03': 3, 'Q04': 0, 'Q05': 1}

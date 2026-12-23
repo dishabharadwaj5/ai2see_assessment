@@ -2,3 +2,10 @@
 
 ## Stage 1
 - Baseline index/search, contact sheet, model comparison and Q05 probe.
+
+## Stage 2
+- Default model changed from ViT-B-32 to ViT-B-16.
+- Added optional `--tiles`; index embeddings are now (frames, views, dim).
+- Added edge-coverage test, evaluation and comparison scripts, baseline and after results.
+- Replaced `tools/experiment.py` with `tools/evaluate.py` (its Stage 1 output stays in `results/`).
+- Added `CREDIT.txt`.

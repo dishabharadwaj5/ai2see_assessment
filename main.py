@@ -9,10 +9,9 @@ from pathlib import Path
 
 import numpy as np
 
-from retrieval import MODELS, Clip, sample_frames
+from retrieval import MODELS, Clip, frame_views, sample_frames
 
 VIDEO_EXTS = {".mp4", ".mov", ".mkv", ".avi", ".webm"}
-BATCH = 16
 
 
 def build_index(args):
@@ -24,28 +23,25 @@ def build_index(args):
     load_s = time.perf_counter() - t0
 
     t0 = time.perf_counter()
-    embeddings, ids, times, batch = [], [], [], []
-
-    def flush():
-        if batch:
-            embeddings.append(clip.images(batch))
-            batch.clear()
-
+    embeddings, ids, times = [], [], []
+    n_views = None
     for video in videos:
         for t, image in sample_frames(video, args.fps):
-            batch.append(image)
+            views = frame_views(image, args.tiles)
+            if n_views is None:
+                n_views = len(views)
+            elif len(views) != n_views:
+                sys.exit(f"{video.name}: with --tiles all videos need a similar aspect ratio")
+            embeddings.append(clip.images(views))
             ids.append(video.stem)
             times.append(t)
-            if len(batch) == BATCH:
-                flush()
-        flush()
     if not times:
         sys.exit("no frames could be decoded")
     index_s = time.perf_counter() - t0
 
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
-    np.savez(out / "index.npz", emb=np.concatenate(embeddings),
+    np.savez(out / "index.npz", emb=np.stack(embeddings),
              video_id=np.array(ids), time_s=np.array(times))
     meta = {
         "model": args.model,
@@ -53,6 +49,7 @@ def build_index(args):
         "weights_sha256": MODELS[args.model][1],
         "resize": args.resize,
         "sample_fps": args.fps,
+        "views_per_frame": n_views,
         "device": clip.device,
         "processor": platform.processor() or platform.machine(),
         "videos": len(videos),
@@ -72,11 +69,12 @@ def search(args):
     queries = json.loads(Path(args.queries).read_text(encoding="utf-8-sig"))
     clip = Clip(meta["model"], meta["resize"])
     clip.texts(["warm up"])
+    emb = data["emb"]  # (frames, views, dim); load once, outside the timed loop
 
     answers, latencies = [], []
     for q in queries:
         t0 = time.perf_counter()
-        scores = data["emb"] @ clip.texts([q["text"]])[0]
+        scores = (emb @ clip.texts([q["text"]])[0]).max(axis=1)  # best view per frame
         best = int(np.argmax(scores))
         latencies.append(time.perf_counter() - t0)
         answers.append({
@@ -100,8 +98,9 @@ def main():
     i.add_argument("--videos", required=True)
     i.add_argument("--out", required=True)
     i.add_argument("--fps", type=float, default=1.0)
-    i.add_argument("--model", default="ViT-B-32-quickgelu", choices=list(MODELS))
+    i.add_argument("--model", default="ViT-B-16", choices=list(MODELS))
     i.add_argument("--resize", default="crop", choices=["squash", "crop"])
+    i.add_argument("--tiles", action="store_true", help="also encode overlapping tiles")
     i.set_defaults(func=build_index)
     s = sub.add_parser("search")
     s.add_argument("--index", required=True)

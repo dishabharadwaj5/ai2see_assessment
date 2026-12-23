@@ -6,3 +6,12 @@ crop with squash on two models against hand labels and paraphrased queries.
 
 **Decision:** The suspicion was not supported (B/32 crop 15/15, squash 12/15), so crop was kept
 and the lost frame edges were recorded as a risk.
+
+## Stage 2
+**Instruction:** Run the frozen baseline on the new queries, investigate one miss, predict, then improve.
+
+**Check run:** The agent first stated that the V3 drinks table was outside the center crop. An image
+of the cropped frame showed it was only partly cut off. It then tested tiles against the prediction.
+
+**Decision:** Corrected the claim before changing code. Tiles did not fix Q12, so the result is
+reported as negative and ViT-B/16 without tiles became the default.

@@ -1,5 +1,6 @@
 """Frame sampling and CLIP encoding shared by main.py and tools/."""
 import hashlib
+import math
 import os
 import urllib.request
 from pathlib import Path
@@ -67,6 +68,23 @@ class Clip:
     def texts(self, strings):
         f = self.model.encode_text(self.tokenizer(strings).to(self.device))
         return torch.nn.functional.normalize(f, dim=-1).cpu().numpy().astype(np.float32)
+
+
+def tile_boxes(width, height):
+    """Overlapping square tiles (side 0.6 x short edge) covering the whole frame."""
+    side = int(min(width, height) * 0.6)
+    cols = math.ceil(width / side) + (1 if width > side else 0)
+    rows = math.ceil(height / side)
+    return [(round(x), round(y), round(x) + side, round(y) + side)
+            for y in np.linspace(0, height - side, rows)
+            for x in np.linspace(0, width - side, cols)]
+
+
+def frame_views(image, tiles):
+    """The images encoded for one frame: the frame itself, then optional tiles."""
+    if not tiles:
+        return [image]
+    return [image] + [image.crop(box) for box in tile_boxes(*image.size)]
 
 
 def sample_frames(path, fps):
