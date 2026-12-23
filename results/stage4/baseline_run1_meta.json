@@ -1,0 +1,17 @@
+{
+  "model": "ViT-B-16",
+  "weights": "vit_b_16-laion400m_e32-55e67d44.pt",
+  "weights_sha256": "55e67d44b44d9e39aaf299a5c616aaf10a655879d6bd5854027b4a254aa2e7d5",
+  "resize": "crop",
+  "sample_fps": 1.0,
+  "views_per_frame": 1,
+  "device": "cpu",
+  "precision": "fp32",
+  "batch_size": 1,
+  "processor": "x86_64",
+  "videos": 4,
+  "frames": 240,
+  "model_load_s": 1.94,
+  "indexing_s": 92.45,
+  "index_bytes": 496112
+}

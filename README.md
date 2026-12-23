@@ -70,5 +70,9 @@ caveats: `results/stage3/notes.md`.
     python tools/calibrate.py --index index
     python tools/compare_rejection.py results/stage3/baseline_answers.json answers.json
 
+## Stage 4
+All 24 queries: 13 correct. Indexing 92.6 s to 40.2 s (mean of 2 runs). See `REPORT.md`.
+The search output is in `answers.json`.
+
 ## Credit
 See `CREDIT.txt`. Libraries: OpenCLIP, PyTorch, PyAV. Code was written with an AI assistant (Claude).

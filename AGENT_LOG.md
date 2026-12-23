@@ -24,3 +24,12 @@ A unit test also showed that identical scores do not give a spread of exactly ze
 
 **Decision:** Did not ship the z-score rule. Kept a lenient raw-cosine cut and reported that it
 rejects none of the four official absent queries.
+
+## Stage 4
+**Instruction:** Add event-order handling, improve one bottleneck and measure it against a baseline.
+
+**Check run:** Profiled indexing before changing it; compared embeddings, answers and timings;
+ran search with and without the before/after step.
+
+**Decision:** Changed the proposed fix from batching alone to batching plus bfloat16. Kept the
+before/after step but reported that it did not raise the score, and did not tune it on Q22-Q24.

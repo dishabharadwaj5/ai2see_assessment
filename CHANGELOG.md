@@ -14,3 +14,8 @@
 - `search` can return `NOT_FOUND` (raw cosine threshold, `--threshold`).
 - Added calibration set, comparison scripts, rejected z-score experiment and tests.
 - Labels for Q14-Q20; `null` marks an absent query.
+
+## Stage 4
+- Batched image encoding, bfloat16 on supporting CPUs (`--batch-size`, `--precision`).
+- Before/after queries (`temporal.py`, `--no-temporal`).
+- Added `tools/benchmark.py`, tests, 24-query answers and `REPORT.md`.

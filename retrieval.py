@@ -43,8 +43,14 @@ def fetch_weights(model_name):
     return path
 
 
+def bf16_supported():
+    """True if this CPU has native bfloat16 maths; emulated bfloat16 would be slower."""
+    check = getattr(torch.cpu, "_is_avx512_bf16_supported", None)
+    return bool(check and check())
+
+
 class Clip:
-    def __init__(self, model_name, resize="crop"):
+    def __init__(self, model_name, resize="crop", precision="fp32"):
         self.device = "cuda" if torch.cuda.is_available() else "cpu"
         model, _, preprocess = open_clip.create_model_and_transforms(
             model_name,
@@ -55,14 +61,18 @@ class Clip:
             weights_only=False,  # safe here: the file is checksum-verified above
         )
         self.model = model.eval()
+        if precision == "auto":
+            precision = "bf16" if self.device == "cpu" and bf16_supported() else "fp32"
+        self.precision = precision  # image encoding only; text stays fp32
         self.preprocess = preprocess
         self.tokenizer = open_clip.get_tokenizer(model_name)
 
     @torch.inference_mode()
     def images(self, pil_images):
         x = torch.stack([self.preprocess(i) for i in pil_images]).to(self.device)
-        f = self.model.encode_image(x)
-        return torch.nn.functional.normalize(f, dim=-1).cpu().numpy().astype(np.float32)
+        with torch.autocast(self.device, dtype=torch.bfloat16, enabled=self.precision == "bf16"):
+            f = self.model.encode_image(x)
+        return torch.nn.functional.normalize(f.float(), dim=-1).cpu().numpy().astype(np.float32)
 
     @torch.inference_mode()
     def texts(self, strings):
